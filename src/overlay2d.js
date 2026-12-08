@@ -158,17 +158,31 @@ function drawSparkBursts(ctx, t, bursts, camera) {
     const fade = 1 - easeOutCubic(u);
 
     ctx.save();
-    // Initial core flash ring on first 3 frames
-    if (u < 0.22) {
-      const fu = u / 0.22;
-      const rad = 24 + fu * (b.color === "finisher" || b.color === "clash" ? 190 : 110);
-      ctx.strokeStyle = b.color === "red"
-        ? `rgba(217, 56, 30, ${(1 - fu) * 0.85})`
-        : `rgba(255, 247, 236, ${(1 - fu) * 0.92})`;
-      ctx.lineWidth = (1 - fu) * 8 + 1.5;
-      ctx.beginPath();
-      ctx.arc(screen.x, screen.y, rad, 0, Math.PI * 2);
-      ctx.stroke();
+    // Initial core flash ring on first 3 frames (organic broken dust arcs for wall-kick; sharp spark flare for blades)
+    if (u < 0.24) {
+      const fu = u / 0.24;
+      if (b.color === "dust") {
+        // Soft organic concrete dust puff arcs (not a solid white O!)
+        for (let k = 0; k < 5; k++) {
+          const a0 = k * 1.25 + 0.2;
+          const r = 18 + fu * 68;
+          ctx.strokeStyle = `rgba(218, 198, 178, ${(1 - fu) * 0.52})`;
+          ctx.lineWidth = (1 - fu) * 9 + 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(screen.x, screen.y, r, a0, a0 + 0.55);
+          ctx.stroke();
+        }
+      } else {
+        const rad = 22 + fu * (b.color === "finisher" || b.color === "clash" ? 165 : 95);
+        ctx.strokeStyle = b.color === "red"
+          ? `rgba(217, 56, 30, ${(1 - fu) * 0.72})`
+          : `rgba(255, 244, 224, ${(1 - fu) * 0.78})`;
+        ctx.lineWidth = (1 - fu) * 5 + 1.2;
+        ctx.beginPath();
+        ctx.arc(screen.x, screen.y, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
 
     // Radiating spark & ink streaks
@@ -213,36 +227,39 @@ function drawImpactFlash(ctx, flash, camera) {
     y: HEIGHT * 0.48,
   };
   const u = flash.u;
-  const phase = u < 0.48 ? "dark" : "cream";
+  const phase = u < 0.5 ? "dark" : "cream";
 
   ctx.save();
-  // Brief high-contrast graphic sakuga posterization flash (2-3 frames only!)
+  // Brief high-contrast graphic sakuga posterization flash keeping colliding silhouettes readable!
   if (flash.style === "finisher") {
-    ctx.fillStyle = phase === "dark" ? "rgba(13, 14, 18, 0.86)" : "rgba(255, 247, 236, 0.78)";
+    ctx.fillStyle = phase === "dark" ? "rgba(13, 14, 18, 0.72)" : "rgba(255, 247, 236, 0.62)";
   } else {
-    ctx.fillStyle = phase === "dark" ? "rgba(13, 14, 18, 0.58)" : "rgba(255, 247, 236, 0.46)";
+    ctx.fillStyle = phase === "dark" ? "rgba(13, 14, 18, 0.42)" : "rgba(255, 247, 236, 0.34)";
   }
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Graphic radial calligraphy impact spikes centered on exact 3D clash anchor
+  // Needle-sharp calligraphic sakuga burst spikes (varied length & slender organic taper)
   const rng = mulberry32(Math.floor(flash.t * 100) + 55);
-  const rays = flash.style === "finisher" ? 28 : 18;
+  const rays = flash.style === "finisher" ? 26 : 16;
   for (let i = 0; i < rays; i++) {
-    const ang = (i / rays) * Math.PI * 2 + (rng() - 0.5) * 0.16;
-    const inner = 38 + rng() * 60;
-    const outer = 280 + rng() * 980;
-    const spread = 0.015 + rng() * 0.035;
+    const ang = (i / rays) * Math.PI * 2 + (rng() - 0.5) * 0.24;
+    const inner = 55 + rng() * 95;
+    const outer = 240 + rng() * (flash.style === "finisher" ? 960 : 620);
+    const spread = 0.006 + rng() * 0.016;
 
+    // Slender diamond-taper calligraphy spike (points sharp at both inner & outer tips)
+    const midR = inner + (outer - inner) * 0.32;
     ctx.beginPath();
     ctx.moveTo(anchor.x + Math.cos(ang) * inner, anchor.y + Math.sin(ang) * inner);
-    ctx.lineTo(anchor.x + Math.cos(ang - spread) * outer, anchor.y + Math.sin(ang - spread) * outer);
-    ctx.lineTo(anchor.x + Math.cos(ang + spread) * outer, anchor.y + Math.sin(ang + spread) * outer);
+    ctx.lineTo(anchor.x + Math.cos(ang - spread) * midR, anchor.y + Math.sin(ang - spread) * midR);
+    ctx.lineTo(anchor.x + Math.cos(ang) * outer, anchor.y + Math.sin(ang) * outer);
+    ctx.lineTo(anchor.x + Math.cos(ang + spread) * midR, anchor.y + Math.sin(ang + spread) * midR);
     ctx.closePath();
 
-    if (i % 5 === 0) {
-      ctx.fillStyle = PALETTE.cssVermilion;
+    if (i % 4 === 0) {
+      ctx.fillStyle = "rgba(217, 56, 30, 0.90)";
     } else {
-      ctx.fillStyle = phase === "dark" ? PALETTE.cssCream : PALETTE.cssInk;
+      ctx.fillStyle = phase === "dark" ? "rgba(255, 247, 236, 0.88)" : "rgba(13, 14, 18, 0.85)";
     }
     ctx.fill();
   }

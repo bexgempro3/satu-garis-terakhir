@@ -252,11 +252,11 @@ const ENEMY2_TRACK = [
   { t: 26.4, ...BASE, x: -1.35, y: 0.0, z: 6.4, yaw: 0.32, crouch: 0.16, spinePitch: 0.15, rArmPitch: 0.78, rArmOut: 0.25, rElbBend: 0.72, lArmPitch: 0.98, lArmOut: 0.15 },
   { t: 30.8, ...BASE, x: -1.3, y: 0.0, z: 7.45, yaw: 0.3, crouch: 0.22, spinePitch: 0.22, rArmPitch: 0.88, rArmOut: 0.22, rElbBend: 0.68, lArmPitch: 1.08, lArmOut: 0.12 },
 
-  // S5: Mid-air flank spear lunge (tight, cleanly framed inside vertical 9:16 orbit!)
+  // S5: Mid-air flank spear lunge with dynamic tucked airborne leap legs!
   { t: 32.35, ...BASE, x: -2.25, y: 0.0, z: 4.2, yaw: 0.95, crouch: 0.36, spinePitch: 0.38, rArmPitch: 0.45, rArmOut: 0.35, rElbBend: 0.95, ease: "in" },
-  { t: 33.12, ...BASE, x: -1.25, y: 3.18, z: 1.65, yaw: 1.48, rootPitch: 0.28, crouch: 0.2, spinePitch: 0.25, spineYaw: -0.38, rArmPitch: 1.28, rArmOut: 0.22, rElbBend: 0.55, rWrX: 0.32, lArmPitch: 1.22, lArmOut: 0.15, arcY: 0.7, ease: "out" },
-  { t: 34.45, ...BASE, x: -0.95, y: 3.42, z: 1.62, yaw: 1.52, rootPitch: 0.18, crouch: 0.16, spinePitch: 0.28, spineYaw: 0.55, rArmPitch: 1.62, rArmOut: 0.12, rElbBend: 0.15, rWrX: 0.45, lArmPitch: 1.42, lArmOut: 0.12, ease: "linear" },
-  { t: 35.35, ...BASE, x: -0.82, y: 3.15, z: 1.45, yaw: 1.35, rootPitch: -0.24, rootRoll: -0.22, crouch: 0.2, rArmPitch: 1.92, rArmOut: 0.65, lArmPitch: 1.3, lArmOut: 0.55, ease: "linear" },
+  { t: 33.12, ...BASE, x: -1.25, y: 3.18, z: 1.65, yaw: 1.48, rootPitch: 0.32, crouch: 0.12, spinePitch: 0.28, spineYaw: -0.38, rArmPitch: 1.28, rArmOut: 0.22, rElbBend: 0.55, rWrX: 0.32, lArmPitch: 1.22, lArmOut: 0.15, rHipPitch: 0.88, rKneeBend: 1.42, lHipPitch: -0.55, lKneeBend: 0.85, rAnk: 0.35, lAnk: 0.45, arcY: 0.7, ease: "out" },
+  { t: 34.45, ...BASE, x: -0.95, y: 3.42, z: 1.62, yaw: 1.52, rootPitch: 0.24, crouch: 0.1, spinePitch: 0.3, spineYaw: 0.55, rArmPitch: 1.62, rArmOut: 0.12, rElbBend: 0.15, rWrX: 0.45, lArmPitch: 1.42, lArmOut: 0.12, rHipPitch: 0.72, rKneeBend: 1.18, lHipPitch: -0.68, lKneeBend: 0.65, rAnk: 0.4, lAnk: 0.45, ease: "linear" },
+  { t: 35.35, ...BASE, x: -0.82, y: 3.15, z: 1.45, yaw: 1.35, rootPitch: -0.26, rootRoll: -0.22, crouch: 0.14, rArmPitch: 1.92, rArmOut: 0.65, lArmPitch: 1.3, lArmOut: 0.55, rHipPitch: 0.55, rKneeBend: 1.25, lHipPitch: -0.35, lKneeBend: 1.1, ease: "linear" },
 
   // S6: Staggered drop behind Hero -> cleaved & dissolves!
   { t: 35.95, ...BASE, x: -1.1, y: 0.0, z: 1.35, yaw: 0.18, rootPitch: 0, rootRoll: 0, crouch: 0.3, spinePitch: 0.35, rArmPitch: 0.72, rArmOut: 0.45, rElbBend: 0.65, lArmPitch: 0.45, lArmOut: 0.45, ease: "out" },
@@ -280,11 +280,11 @@ const ENEMY3_TRACK = [
   { t: 26.6, ...BASE, x: 1.15, y: 0.0, z: 6.65, yaw: -0.28, crouch: 0.14, spinePitch: 0.12, rArmPitch: 0.45, rArmOut: 0.42, rElbBend: 0.45 },
   { t: 30.8, ...BASE, x: 1.1, y: 0.0, z: 7.5, yaw: -0.25, crouch: 0.18, spinePitch: 0.18, rArmPitch: 0.55, rArmOut: 0.42, rElbBend: 0.45 },
 
-  // S5: Mid-air heavy overhead cleaver smash
+  // S5: Mid-air heavy overhead cleaver smash with athletic leaping legs!
   { t: 32.55, ...BASE, x: 2.25, y: 0.0, z: 4.1, yaw: -1.05, crouch: 0.36, spinePitch: 0.38, rArmPitch: 2.55, rArmOut: 0.28, rElbBend: 0.58, ease: "in" },
-  { t: 33.15, ...BASE, x: 1.25, y: 3.35, z: 1.68, yaw: -1.42, rootPitch: 0.2, crouch: 0.18, spinePitch: -0.1, spineYaw: 0.45, rArmPitch: 2.68, rArmOut: 0.22, rElbBend: 0.48, lArmPitch: 2.15, lArmOut: 0.25, arcY: 0.85, ease: "out" },
-  { t: 34.45, ...BASE, x: 0.98, y: 3.45, z: 1.62, yaw: -1.48, rootPitch: 0.32, crouch: 0.22, spinePitch: 0.38, spineYaw: -0.52, rArmPitch: 1.25, rArmOut: 0.18, rElbBend: 0.18, rWrX: 0.38, lArmPitch: 1.15, lArmOut: 0.22, ease: "linear" },
-  { t: 35.35, ...BASE, x: 0.88, y: 3.12, z: 1.35, yaw: -1.25, rootPitch: -0.2, rootRoll: 0.25, crouch: 0.2, rArmPitch: 1.85, rArmOut: 0.65, lArmPitch: 1.25, lArmOut: 0.45, ease: "linear" },
+  { t: 33.15, ...BASE, x: 1.25, y: 3.35, z: 1.68, yaw: -1.42, rootPitch: 0.22, crouch: 0.12, spinePitch: -0.1, spineYaw: 0.45, rArmPitch: 2.68, rArmOut: 0.22, rElbBend: 0.48, lArmPitch: 2.15, lArmOut: 0.25, rHipPitch: -0.52, rKneeBend: 1.22, lHipPitch: 0.82, lKneeBend: 1.35, rAnk: 0.42, lAnk: 0.32, arcY: 0.85, ease: "out" },
+  { t: 34.45, ...BASE, x: 0.98, y: 3.45, z: 1.62, yaw: -1.48, rootPitch: 0.34, crouch: 0.12, spinePitch: 0.38, spineYaw: -0.52, rArmPitch: 1.25, rArmOut: 0.18, rElbBend: 0.18, rWrX: 0.38, lArmPitch: 1.15, lArmOut: 0.22, rHipPitch: 0.72, rKneeBend: 1.15, lHipPitch: -0.64, lKneeBend: 0.92, rAnk: 0.38, lAnk: 0.42, ease: "linear" },
+  { t: 35.35, ...BASE, x: 0.88, y: 3.12, z: 1.35, yaw: -1.25, rootPitch: -0.22, rootRoll: 0.25, crouch: 0.14, rArmPitch: 1.85, rArmOut: 0.65, lArmPitch: 1.25, lArmOut: 0.45, rHipPitch: -0.45, rKneeBend: 1.18, lHipPitch: 0.58, lKneeBend: 1.28, ease: "linear" },
 
   // S6: Drops staggered behind Hero -> cleaved & dissolves!
   { t: 36.0, ...BASE, x: 1.1, y: 0.0, z: 1.15, yaw: -0.22, rootPitch: 0, rootRoll: 0, crouch: 0.32, spinePitch: 0.38, rArmPitch: 0.55, rArmOut: 0.45, rElbBend: 0.52, ease: "out" },

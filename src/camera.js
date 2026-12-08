@@ -66,16 +66,16 @@ export function updateCamera(camera, t, state) {
       fov = lerp(57, 50, uRush);
       roll = lerp(0.0, -0.04, uRush);
     } else if (t < 16.0) {
-      // Whip-pan tracking Enemy 1 soaring into east iron railing
-      _pos.set(lerp(-2.1, 1.95, uThrow), lerp(1.32, 1.55, uThrow), lerp(7.25, 7.45, uThrow));
-      _look.set(lerp(0.55, 5.2, uThrow), lerp(1.18, 0.95, uThrow), lerp(4.45, 3.45, uThrow));
-      fov = lerp(50, 56, uThrow);
-      roll = lerp(-0.04, 0.045, uThrow);
+      // Whip-pan tracking Enemy 1 soaring cleanly into east iron railing (full railing centered in frame)
+      _pos.set(lerp(-2.1, 1.35, uThrow), lerp(1.32, 1.62, uThrow), lerp(7.25, 8.65, uThrow));
+      _look.set(lerp(0.55, 5.45, uThrow), lerp(1.18, 0.92, uThrow), lerp(4.45, 3.3, uThrow));
+      fov = lerp(50, 58, uThrow);
+      roll = lerp(-0.04, 0.04, uThrow);
     } else {
-      _pos.set(lerp(1.95, 1.55, uSettle), lerp(1.55, 1.48, uSettle), lerp(7.45, 7.8, uSettle));
-      _look.set(lerp(5.2, 2.2, uSettle), 1.12, lerp(3.45, 3.8, uSettle));
+      _pos.set(lerp(1.35, 1.55, uSettle), lerp(1.62, 1.48, uSettle), lerp(8.65, 7.8, uSettle));
+      _look.set(lerp(5.45, 2.2, uSettle), 1.12, lerp(3.3, 3.8, uSettle));
       fov = 55;
-      roll = lerp(0.045, 0.0, uSettle);
+      roll = lerp(0.04, 0.0, uSettle);
     }
   } else if (t < SHOTS.S4_START) {
     // S3: Urgent corridor side-3/4 tracking as Enemy 2 & 3 push Hero toward north brink
