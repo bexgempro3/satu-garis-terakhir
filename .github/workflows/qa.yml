@@ -1,0 +1,82 @@
+name: QA & Look-Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "QA phase to run: lookdev | qa | styleref"
+        required: true
+        default: "lookdev"
+        type: choice
+        options:
+          - lookdev
+          - qa
+          - styleref
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node dependencies & Playwright Chromium
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell --with-deps
+
+      - name: Run Look-Dev & Asset QA
+        if: inputs.mode == 'lookdev'
+        run: |
+          node tools/still.mjs . --plan out/lookdev/plan.json --size 1080x1920 --angle swangle
+
+      - name: Upload Look-Dev Artifacts
+        if: inputs.mode == 'lookdev'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lookdev-out
+          path: out/lookdev/*.jpg
+          retention-days: 1
+
+      - name: Setup Python & Build Hybrid Audio Mix
+        if: inputs.mode == 'qa'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Export Events, Fetch CC0 SFX, Mix Audio & Render QA Sheets
+        if: inputs.mode == 'qa'
+        run: |
+          pip install --quiet numpy scipy soundfile
+          node tools/events.mjs . --out audio/events.json --size 1080x1920 --angle swangle
+          bash audio/fetch-sfx.sh
+          python3 audio/mix.py
+          node tools/still.mjs . --plan out/qa/plan.json --size 1080x1920 --angle swangle
+
+      - name: Upload QA & Audio Artifacts
+        if: inputs.mode == 'qa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-out
+          path: |
+            out/qa/*.jpg
+            audio/events.json
+            audio/mix.wav
+          retention-days: 1
+
+      - name: Render 2x2 Style Reference
+        if: inputs.mode == 'styleref'
+        run: |
+          TIMES=$(cat out/qa/styleref-times.txt)
+          node tools/still.mjs . $TIMES --size 1080x1920 --scale 0.5 --cols 2 --sheet style-ref.jpg --angle swangle
+
+      - name: Upload Style Reference
+        if: inputs.mode == 'styleref'
+        uses: actions/upload-artifact@v4
+        with:
+          name: styleref-out
+          path: style-ref.jpg
+          retention-days: 1

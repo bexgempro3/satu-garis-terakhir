@@ -1,0 +1,10 @@
+{
+  "name": "satu-garis-terakhir",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.51.1",
+    "three": "^0.174.0"
+  }
+}

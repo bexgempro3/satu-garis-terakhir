@@ -1,0 +1,38 @@
+{
+  "size": "1080x1920",
+  "quality": 92,
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [1.15, 11.68, 34.25, 46.50]
+  },
+  "assets": [
+    {
+      "asset": "hero",
+      "sheet": "out/lookdev/assets-hero.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "cols": 2,
+      "scale": 0.5
+    },
+    {
+      "asset": "enemy1",
+      "sheet": "out/lookdev/assets-enemy1.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "cols": 2,
+      "scale": 0.5
+    },
+    {
+      "asset": "enemy2",
+      "sheet": "out/lookdev/assets-enemy2.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "cols": 2,
+      "scale": 0.5
+    },
+    {
+      "asset": "enemy3",
+      "sheet": "out/lookdev/assets-enemy3.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "cols": 2,
+      "scale": 0.5
+    }
+  ]
+}

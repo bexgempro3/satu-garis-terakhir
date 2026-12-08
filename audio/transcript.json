@@ -1,0 +1,720 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 44.709998592,
+  "text": " Tiga lawan satu di ujung atap. Kalau dipikir pakai logika, ini jelas bukan duel yang adil. Yang pertama selalu datang paling buru-buru. Semua tenaga ditaruh di depan, jadi keseimbangannya gampang dibaca. Tapi dua sisanya nggak main sendiri. Satu nutup ruang gerak, satu lagi ngincer titik buta. Di titik terpojok, panik cuma bikin gerakanmu makin berisik. Sekarang, di udara nggak ada pijakan buat mundur Nggak perlu seratus serangan Satu garis yang bersih sudah cukup Sisanya, biarkan angin yang bereskan",
+  "words": [
+    {
+      "word": "Tiga",
+      "start": 0,
+      "end": 0.5
+    },
+    {
+      "word": "lawan",
+      "start": 0.5,
+      "end": 1
+    },
+    {
+      "word": "satu",
+      "start": 1,
+      "end": 1.68
+    },
+    {
+      "word": "di",
+      "start": 1.68,
+      "end": 2.2
+    },
+    {
+      "word": "ujung",
+      "start": 2.2,
+      "end": 2.54
+    },
+    {
+      "word": "atap.",
+      "start": 2.54,
+      "end": 3.44
+    },
+    {
+      "word": "Kalau",
+      "start": 4.12,
+      "end": 4.28
+    },
+    {
+      "word": "dipikir",
+      "start": 4.28,
+      "end": 4.62
+    },
+    {
+      "word": "pakai",
+      "start": 4.62,
+      "end": 4.84
+    },
+    {
+      "word": "logika,",
+      "start": 4.84,
+      "end": 6.3
+    },
+    {
+      "word": "ini",
+      "start": 6.3,
+      "end": 6.38
+    },
+    {
+      "word": "jelas",
+      "start": 6.38,
+      "end": 6.7
+    },
+    {
+      "word": "bukan",
+      "start": 6.7,
+      "end": 7
+    },
+    {
+      "word": "duel",
+      "start": 7,
+      "end": 7.24
+    },
+    {
+      "word": "yang",
+      "start": 7.24,
+      "end": 7.4
+    },
+    {
+      "word": "adil.",
+      "start": 7.4,
+      "end": 8.22
+    },
+    {
+      "word": "Yang",
+      "start": 9.52,
+      "end": 9.7
+    },
+    {
+      "word": "pertama",
+      "start": 9.7,
+      "end": 10.26
+    },
+    {
+      "word": "selalu",
+      "start": 10.26,
+      "end": 10.84
+    },
+    {
+      "word": "datang",
+      "start": 10.84,
+      "end": 11.24
+    },
+    {
+      "word": "paling",
+      "start": 11.24,
+      "end": 11.5
+    },
+    {
+      "word": "buru-buru.",
+      "start": 11.5,
+      "end": 12.28
+    },
+    {
+      "word": "Semua",
+      "start": 12.68,
+      "end": 12.94
+    },
+    {
+      "word": "tenaga",
+      "start": 12.94,
+      "end": 13.34
+    },
+    {
+      "word": "ditaruh",
+      "start": 13.34,
+      "end": 13.64
+    },
+    {
+      "word": "di",
+      "start": 13.64,
+      "end": 13.76
+    },
+    {
+      "word": "depan,",
+      "start": 13.76,
+      "end": 14.1
+    },
+    {
+      "word": "jadi",
+      "start": 14.1,
+      "end": 14.86
+    },
+    {
+      "word": "keseimbangannya",
+      "start": 14.86,
+      "end": 15.76
+    },
+    {
+      "word": "gampang",
+      "start": 15.76,
+      "end": 16.04
+    },
+    {
+      "word": "dibaca.",
+      "start": 16.04,
+      "end": 16.98
+    },
+    {
+      "word": "Tapi",
+      "start": 18.52,
+      "end": 18.9
+    },
+    {
+      "word": "dua",
+      "start": 18.9,
+      "end": 19.14
+    },
+    {
+      "word": "sisanya",
+      "start": 19.14,
+      "end": 19.64
+    },
+    {
+      "word": "nggak",
+      "start": 19.64,
+      "end": 19.82
+    },
+    {
+      "word": "main",
+      "start": 19.82,
+      "end": 20
+    },
+    {
+      "word": "sendiri.",
+      "start": 20,
+      "end": 20.36
+    },
+    {
+      "word": "Satu",
+      "start": 21.32,
+      "end": 21.68
+    },
+    {
+      "word": "nutup",
+      "start": 21.68,
+      "end": 21.96
+    },
+    {
+      "word": "ruang",
+      "start": 21.96,
+      "end": 22.18
+    },
+    {
+      "word": "gerak,",
+      "start": 22.18,
+      "end": 23.22
+    },
+    {
+      "word": "satu",
+      "start": 23.22,
+      "end": 23.48
+    },
+    {
+      "word": "lagi",
+      "start": 23.48,
+      "end": 23.78
+    },
+    {
+      "word": "ngincer",
+      "start": 23.78,
+      "end": 24.26
+    },
+    {
+      "word": "titik",
+      "start": 24.26,
+      "end": 24.54
+    },
+    {
+      "word": "buta.",
+      "start": 24.54,
+      "end": 24.8
+    },
+    {
+      "word": "Di",
+      "start": 26.38,
+      "end": 26.48
+    },
+    {
+      "word": "titik",
+      "start": 26.48,
+      "end": 26.68
+    },
+    {
+      "word": "terpojok,",
+      "start": 26.68,
+      "end": 28.02
+    },
+    {
+      "word": "panik",
+      "start": 28.02,
+      "end": 28.38
+    },
+    {
+      "word": "cuma",
+      "start": 28.38,
+      "end": 28.58
+    },
+    {
+      "word": "bikin",
+      "start": 28.58,
+      "end": 28.82
+    },
+    {
+      "word": "gerakanmu",
+      "start": 28.82,
+      "end": 29.26
+    },
+    {
+      "word": "makin",
+      "start": 29.26,
+      "end": 29.42
+    },
+    {
+      "word": "berisik.",
+      "start": 29.42,
+      "end": 29.98
+    },
+    {
+      "word": "Sekarang,",
+      "start": 31.32,
+      "end": 32.62
+    },
+    {
+      "word": "di",
+      "start": 32.62,
+      "end": 32.72
+    },
+    {
+      "word": "udara",
+      "start": 32.72,
+      "end": 33.12
+    },
+    {
+      "word": "nggak",
+      "start": 33.12,
+      "end": 33.68
+    },
+    {
+      "word": "ada",
+      "start": 33.68,
+      "end": 33.9
+    },
+    {
+      "word": "pijakan",
+      "start": 33.9,
+      "end": 34.36
+    },
+    {
+      "word": "buat",
+      "start": 34.36,
+      "end": 34.64
+    },
+    {
+      "word": "mundur",
+      "start": 34.64,
+      "end": 35
+    },
+    {
+      "word": "Nggak",
+      "start": 36.24,
+      "end": 36.44
+    },
+    {
+      "word": "perlu",
+      "start": 36.44,
+      "end": 36.76
+    },
+    {
+      "word": "seratus",
+      "start": 36.76,
+      "end": 37.06
+    },
+    {
+      "word": "serangan",
+      "start": 37.06,
+      "end": 37.48
+    },
+    {
+      "word": "Satu",
+      "start": 37.36,
+      "end": 38.78
+    },
+    {
+      "word": "garis",
+      "start": 38.78,
+      "end": 39.12
+    },
+    {
+      "word": "yang",
+      "start": 39.12,
+      "end": 39.26
+    },
+    {
+      "word": "bersih",
+      "start": 39.26,
+      "end": 39.66
+    },
+    {
+      "word": "sudah",
+      "start": 39.66,
+      "end": 40.22
+    },
+    {
+      "word": "cukup",
+      "start": 40.22,
+      "end": 40.64
+    },
+    {
+      "word": "Sisanya,",
+      "start": 41.66,
+      "end": 43.26
+    },
+    {
+      "word": "biarkan",
+      "start": 43.26,
+      "end": 43.46
+    },
+    {
+      "word": "angin",
+      "start": 43.46,
+      "end": 43.8
+    },
+    {
+      "word": "yang",
+      "start": 43.8,
+      "end": 43.94
+    },
+    {
+      "word": "bereskan",
+      "start": 43.94,
+      "end": 44.38
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 2.96,
+      "text": " Tiga lawan satu di ujung atap.",
+      "tokens": [
+        50365,
+        314,
+        9900,
+        2101,
+        282,
+        27679,
+        1026,
+        344,
+        29773,
+        412,
+        569,
+        13,
+        50513
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.1,
+      "end": 7.74,
+      "text": " Kalau dipikir pakai logika, ini jelas bukan duel yang adil.",
+      "tokens": [
+        50570,
+        36366,
+        10460,
+        1035,
+        347,
+        49062,
+        3565,
+        5439,
+        11,
+        7408,
+        361,
+        32098,
+        31794,
+        36296,
+        5581,
+        614,
+        388,
+        13,
+        50752
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.04,
+      "end": 11.94,
+      "text": " Yang pertama selalu datang paling buru-buru.",
+      "tokens": [
+        50817,
+        11978,
+        49109,
+        5851,
+        4929,
+        1137,
+        656,
+        49626,
+        2779,
+        84,
+        12,
+        65,
+        8739,
+        13,
+        50962
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 12.62,
+      "end": 16.5,
+      "text": " Semua tenaga ditaruh di depan, jadi keseimbangannya gampang dibaca.",
+      "tokens": [
+        50996,
+        14421,
+        4398,
+        2064,
+        9286,
+        274,
+        3981,
+        3232,
+        1026,
+        1367,
+        282,
+        11,
+        19399,
+        350,
+        1130,
+        17306,
+        656,
+        24225,
+        290,
+        1215,
+        656,
+        23064,
+        6628,
+        13,
+        51190
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.199999,
+      "end": 20.38,
+      "text": " Tapi dua sisanya nggak main sendiri.",
+      "tokens": [
+        51275,
+        25386,
+        40173,
+        26288,
+        8791,
+        28631,
+        2135,
+        39536,
+        13,
+        51384
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 21.3,
+      "end": 24.82,
+      "text": " Satu nutup ruang gerak, satu lagi ngincer titik buta.",
+      "tokens": [
+        51430,
+        5344,
+        84,
+        5393,
+        1010,
+        5420,
+        656,
+        5713,
+        514,
+        11,
+        27679,
+        17742,
+        297,
+        1494,
+        1776,
+        3459,
+        1035,
+        457,
+        64,
+        13,
+        51606
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 26.26,
+      "end": 29.88,
+      "text": " Di titik terpojok, panik cuma bikin gerakanmu makin berisik.",
+      "tokens": [
+        51678,
+        8789,
+        3459,
+        1035,
+        1796,
+        2259,
+        73,
+        453,
+        11,
+        2462,
+        1035,
+        44630,
+        26730,
+        259,
+        5713,
+        14910,
+        20140,
+        963,
+        259,
+        5948,
+        271,
+        1035,
+        13,
+        51859
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12561199,
+      "compression_ratio": 1.5545851,
+      "no_speech_prob": 0.002084732
+    },
+    {
+      "id": 7,
+      "seek": 3000,
+      "start": 30,
+      "end": 35.04,
+      "text": " Sekarang, di udara nggak ada pijakan buat mundur",
+      "tokens": [
+        50365,
+        24285,
+        289,
+        656,
+        11,
+        1026,
+        11727,
+        2419,
+        28631,
+        11063,
+        280,
+        1718,
+        14910,
+        22186,
+        23175,
+        374,
+        50617
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.15809676,
+      "compression_ratio": 1.3513514,
+      "no_speech_prob": 0.0033798218
+    },
+    {
+      "id": 8,
+      "seek": 3000,
+      "start": 35.04,
+      "end": 37.48,
+      "text": " Nggak perlu seratus serangan",
+      "tokens": [
+        50617,
+        426,
+        24116,
+        39779,
+        816,
+        37926,
+        816,
+        17017,
+        50739
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.15809676,
+      "compression_ratio": 1.3513514,
+      "no_speech_prob": 0.0033798218
+    },
+    {
+      "id": 9,
+      "seek": 3000,
+      "start": 37.48,
+      "end": 40.72,
+      "text": " Satu garis yang bersih sudah cukup",
+      "tokens": [
+        50739,
+        5344,
+        84,
+        3691,
+        271,
+        5581,
+        32147,
+        4247,
+        24940,
+        37485,
+        1010,
+        50901
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.15809676,
+      "compression_ratio": 1.3513514,
+      "no_speech_prob": 0.0033798218
+    },
+    {
+      "id": 10,
+      "seek": 3000,
+      "start": 40.72,
+      "end": 44.4,
+      "text": " Sisanya, biarkan angin yang bereskan",
+      "tokens": [
+        50901,
+        33514,
+        8791,
+        11,
+        3228,
+        45173,
+        364,
+        1494,
+        5581,
+        5948,
+        279,
+        5225,
+        51085
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.15809676,
+      "compression_ratio": 1.3513514,
+      "no_speech_prob": 0.0033798218
+    }
+  ]
+}

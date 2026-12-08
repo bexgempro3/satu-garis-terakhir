@@ -1,0 +1,35 @@
+{
+  "lang": "id",
+  "voice": "Achird",
+  "defaultStyle": "relaxed calm Indonesian storyteller",
+  "scenes": [
+    {
+      "text": "Tiga lawan satu di ujung atap. <short pause> Kalau dipikir pakai logika, ini jelas bukan duel yang adil.",
+      "style": "relaxed calm Indonesian storyteller"
+    },
+    {
+      "text": "Yang pertama selalu datang paling buru-buru. Semua tenaga ditaruh di depan... jadi keseimbangannya gampang dibaca.",
+      "style": "relaxed calm Indonesian storyteller"
+    },
+    {
+      "text": "Tapi dua sisanya gak main sendiri. Satu nutup ruang gerak, satu lagi ngincer titik buta.",
+      "style": "relaxed calm Indonesian storyteller"
+    },
+    {
+      "text": "Di titik terpojok, panik cuma bikin gerakanmu makin berisik. <short pause> Cukup tunggu satu celah.",
+      "style": "quieter composed slow delivery"
+    },
+    {
+      "text": "Sekarang. <long pause> Di udara, gak ada pijakan buat mundur.",
+      "style": "crisp focused calm intensity"
+    },
+    {
+      "text": "Gak perlu seratus serangan. <short pause> Satu garis yang bersih sudah cukup.",
+      "style": "calm decisive understated tone"
+    },
+    {
+      "text": "Sisanya... <short pause> biarkan angin yang bereskan.",
+      "style": "soft relaxed closing tone"
+    }
+  ]
+}

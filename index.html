@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satu Garis Terakhir — Sumi Brutalist 2.5D</title>
+  <style>
+    @font-face {
+      font-family: "Oswald";
+      src: url("./assets/fonts/oswald-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/plus-jakarta-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/plus-jakarta-800.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0D0E12;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #gl { z-index: 1; }
+    #fx { z-index: 2; pointer-events: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.sfx-cache/
+audio/.tts-cache.json
+audio/.groq-cache.json
+out/film.mp4
+out/lookdev/*.jpg
+out/qa/*.jpg
+*.log
