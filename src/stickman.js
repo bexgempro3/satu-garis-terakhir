@@ -532,18 +532,19 @@ export function createStickman(profileKey) {
   clavicle.castShadow = true;
   chest.add(clavicle);
 
-  // Enemy 3 organic sculpted ink-mantle collar (replaces primitive cones with sweeping brutalist ink shoulder shawl)
+  // Enemy 3 organic sculpted solid ink-mantle shoulder collar (closed cleanly into torso, no hollow lip)
   if (profileKey === "enemy3") {
     const mantlePts = [
-      new THREE.Vector2(0.08 * s, 0.08 * s),
-      new THREE.Vector2(0.18 * s, 0.04 * s),
-      new THREE.Vector2(0.28 * s, -0.04 * s),
-      new THREE.Vector2(0.24 * s, -0.18 * s),
-      new THREE.Vector2(0.14 * s, -0.14 * s),
+      new THREE.Vector2(0.055 * s, 0.055 * s),
+      new THREE.Vector2(0.165 * s, 0.032 * s),
+      new THREE.Vector2(0.245 * s, -0.045 * s),
+      new THREE.Vector2(0.205 * s, -0.145 * s),
+      new THREE.Vector2(0.088 * s, -0.175 * s),
+      new THREE.Vector2(0.055 * s, -0.15 * s),
     ];
-    const mantle = new THREE.Mesh(new THREE.LatheGeometry(mantlePts, 10), inkMat);
-    mantle.scale.set(1.18, 1.0, 0.72);
-    mantle.position.set(0, 0.02 * s, -0.01 * s);
+    const mantle = new THREE.Mesh(new THREE.LatheGeometry(mantlePts, 14), inkMat);
+    mantle.scale.set(1.16, 1.0, 0.7);
+    mantle.position.set(0, 0.015 * s, -0.008 * s);
     mantle.castShadow = true;
     chest.add(mantle);
   }

@@ -76,74 +76,71 @@ export function buildSubtitlePhrases(transcript) {
 }
 
 function drawSmearRibbon(ctx, samples, style, baseWidth) {
-  if (samples.length < 3) return;
-  const tips = [];
-  const bases = [];
-  for (const s of samples) {
-    if (!s || !s.tip || !s.base) continue;
-    tips.push(s.tip);
-    bases.push(s.base);
-  }
-  if (tips.length < 3) return;
+  const valid = samples.filter((s) => s && s.tip && s.base);
+  if (valid.length < 3) return;
 
-  // Verify weapon moved enough on screen to justify a smear arc
+  const tips = valid.map((s) => s.tip);
   const first = tips[0];
   const last = tips[tips.length - 1];
   const dist = Math.hypot(last.x - first.x, last.y - first.y);
-  if (dist < 22) return;
+  if (dist < 28) return;
+
+  // Tapered inner edge: needle-thin at trail tail (u=0), graceful crescent band (~38% blade length) near tip
+  const inners = valid.map((s, idx) => {
+    const u = idx / (valid.length - 1);
+    const frac = 1.0 - Math.sin(u * Math.PI * 0.82) * 0.36;
+    return {
+      x: s.base.x + (s.tip.x - s.base.x) * frac,
+      y: s.base.y + (s.tip.y - s.base.y) * frac,
+    };
+  });
+
+  const traceSmooth = (pts, moveFirst) => {
+    if (moveFirst) ctx.moveTo(pts[0].x, pts[0].y);
+    else ctx.lineTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+      const my = (pts[i].y + pts[i + 1].y) * 0.5;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+    }
+    const end = pts[pts.length - 1];
+    ctx.lineTo(end.x, end.y);
+  };
 
   ctx.save();
-  // Outer calligraphy ink ribbon polygon spanning blade tip -> blade base across past frames
+  // Smooth tapered calligraphy crescent polygon
   ctx.beginPath();
-  ctx.moveTo(tips[0].x, tips[0].y);
-  for (let i = 1; i < tips.length; i++) {
-    ctx.lineTo(tips[i].x, tips[i].y);
-  }
-  for (let i = bases.length - 1; i >= 0; i--) {
-    ctx.lineTo(bases[i].x, bases[i].y);
-  }
+  traceSmooth(tips, true);
+  traceSmooth([...inners].reverse(), false);
   ctx.closePath();
 
   const grad = ctx.createLinearGradient(first.x, first.y, last.x, last.y);
   if (style === "crimson") {
     grad.addColorStop(0, "rgba(25, 14, 18, 0.0)");
-    grad.addColorStop(0.35, "rgba(180, 30, 38, 0.55)");
-    grad.addColorStop(0.85, "rgba(217, 56, 30, 0.88)");
-    grad.addColorStop(1, "rgba(255, 247, 236, 0.96)");
+    grad.addColorStop(0.35, "rgba(155, 22, 28, 0.52)");
+    grad.addColorStop(0.82, "rgba(217, 56, 30, 0.84)");
+    grad.addColorStop(1, "rgba(255, 232, 210, 0.90)");
   } else if (style === "heroVermilion") {
     grad.addColorStop(0, "rgba(13, 14, 18, 0.0)");
-    grad.addColorStop(0.32, "rgba(13, 14, 18, 0.86)");
-    grad.addColorStop(0.78, "rgba(217, 56, 30, 0.92)");
-    grad.addColorStop(1, "rgba(255, 247, 236, 0.98)");
+    grad.addColorStop(0.32, "rgba(13, 14, 18, 0.84)");
+    grad.addColorStop(0.76, "rgba(217, 56, 30, 0.86)");
+    grad.addColorStop(1, "rgba(255, 240, 220, 0.92)");
   } else {
     grad.addColorStop(0, "rgba(13, 14, 18, 0.0)");
-    grad.addColorStop(0.45, "rgba(13, 14, 18, 0.84)");
-    grad.addColorStop(0.88, "rgba(42, 36, 38, 0.92)");
-    grad.addColorStop(1, "rgba(255, 216, 168, 0.95)");
+    grad.addColorStop(0.42, "rgba(13, 14, 18, 0.82)");
+    grad.addColorStop(0.85, "rgba(42, 36, 38, 0.85)");
+    grad.addColorStop(1, "rgba(255, 216, 168, 0.88)");
   }
   ctx.fillStyle = grad;
   ctx.fill();
 
-  // Razor-sharp calligraphic leading edge stroke along tip curve
+  // Razor-fine dry-brush ink & glint highlight along leading arc
   ctx.beginPath();
-  ctx.moveTo(tips[0].x, tips[0].y);
-  for (let i = 1; i < tips.length; i++) {
-    ctx.lineTo(tips[i].x, tips[i].y);
-  }
+  traceSmooth(tips, true);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  ctx.lineWidth = Math.max(4, baseWidth * 0.24);
-  ctx.strokeStyle = style === "crimson" ? "rgba(255, 224, 198, 0.92)" : "rgba(255, 247, 236, 0.95)";
-  ctx.stroke();
-
-  // Dry-brush trailing ink filament accent
-  ctx.beginPath();
-  ctx.moveTo(bases[0].x, bases[0].y);
-  for (let i = 1; i < bases.length; i++) {
-    ctx.lineTo(bases[i].x, bases[i].y);
-  }
-  ctx.lineWidth = Math.max(2, baseWidth * 0.12);
-  ctx.strokeStyle = style === "crimson" ? "rgba(217, 56, 30, 0.65)" : "rgba(13, 14, 18, 0.75)";
+  ctx.lineWidth = Math.max(3, baseWidth * 0.14);
+  ctx.strokeStyle = style === "crimson" ? "rgba(255, 222, 198, 0.82)" : "rgba(255, 247, 236, 0.88)";
   ctx.stroke();
 
   ctx.restore();

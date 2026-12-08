@@ -439,12 +439,16 @@ function buildDistantSkyline() {
   const dummy = new THREE.Object3D();
   const color = new THREE.Color();
 
+  const sunAzimuth = Math.atan2(SUN_DIR.z, SUN_DIR.x);
   for (let i = 0; i < towerCount; i++) {
     const angle = (i / towerCount) * Math.PI * 2 + (rng() - 0.5) * 0.11;
-    const dist = 36 + rng() * 68;
-    const w = 6.5 + rng() * 10.5;
-    const d = 6.5 + rng() * 10.5;
-    const h = 19 + rng() * 42;
+    const dist = 38 + rng() * 68;
+    const w = 6.2 + rng() * 9.8;
+    const d = 6.2 + rng() * 9.8;
+    // Open a scenic low-rise canyon along sunset sun azimuth so silhouettes read cleanly against dusk sky!
+    let angDiff = Math.abs(((angle - sunAzimuth + Math.PI) % (Math.PI * 2)) - Math.PI);
+    const inSunCorridor = angDiff < 0.48;
+    const h = inSunCorridor ? 16 + rng() * 14 : 21 + rng() * 38;
     const baseBelow = -26;
     const rotY = (rng() - 0.5) * 0.42;
     const px = Math.cos(angle) * dist;
