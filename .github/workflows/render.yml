@@ -28,8 +28,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies & Chromium
+      - name: Install FFmpeg, dependencies & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell --with-deps
           pip install --quiet numpy scipy soundfile
@@ -78,8 +79,9 @@ jobs:
         with:
           name: film-bundle
 
-      - name: Install runtime & Chromium
+      - name: Install FFmpeg, runtime & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell --with-deps
 
@@ -120,6 +122,7 @@ jobs:
 
       - name: Concatenate chunks & mux two-pass -14 LUFS audio
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p out
           ls -1 chunks/chunk_*.mp4 | sort | xargs -n1 basename | sed "s|^|file '|;s|$|'|" > chunks/list.txt
           cat chunks/list.txt
