@@ -385,35 +385,33 @@ function drawEndTitle(ctx, titleProgress) {
   ctx.globalAlpha = a;
 
   // Tapered vermilion brush-stroke horizontal rule drawn cleanly left -> right
-  const ruleW = 460 * easeOutExpo(titleProgress);
+  const ruleW = 420 * easeOutExpo(titleProgress);
   ctx.fillStyle = PALETTE.cssVermilion;
   ctx.beginPath();
-  ctx.moveTo(cx - ruleW * 0.5, y + 66);
-  ctx.lineTo(cx + ruleW * 0.5, y + 63);
-  ctx.lineTo(cx + ruleW * 0.47, y + 71);
-  ctx.lineTo(cx - ruleW * 0.48, y + 70);
+  ctx.moveTo(cx - ruleW * 0.5, y + 60);
+  ctx.lineTo(cx + ruleW * 0.5, y + 57);
+  ctx.lineTo(cx + ruleW * 0.47, y + 65);
+  ctx.lineTo(cx - ruleW * 0.48, y + 64);
   ctx.closePath();
   ctx.fill();
 
-  // Condensed editorial title: "SATU GARIS TERAKHIR" (zero box/card!)
-  ctx.font = `700 84px "Oswald", sans-serif`;
+  // Condensed editorial title: "SATU GARIS TERAKHIR" (generous 110px side margins, zero box/card!)
+  ctx.font = `700 68px "Oswald", sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.letterSpacing = "6px";
+  ctx.letterSpacing = "4px";
 
   const slideY = (1 - a) * 18;
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "rgba(13, 14, 18, 0.55)";
+  ctx.strokeText("SATU GARIS TERAKHIR", cx, y + slideY);
+
   ctx.shadowColor = "rgba(13, 14, 18, 0.72)";
   ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 4;
   ctx.fillStyle = PALETTE.cssCream;
   ctx.fillText("SATU GARIS TERAKHIR", cx, y + slideY);
-
-  // Subtle quiet editorial kicker underneath
-  ctx.shadowBlur = 10;
-  ctx.letterSpacing = "4px";
-  ctx.font = `700 22px "Plus Jakarta Sans", sans-serif`;
-  ctx.fillStyle = "rgba(255, 216, 168, 0.88)";
-  ctx.fillText("SUMI BRUTALIST 2.5D", cx, y + 104 + slideY * 0.5);
 
   ctx.restore();
 }

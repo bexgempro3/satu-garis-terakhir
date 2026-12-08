@@ -112,18 +112,19 @@ export function updateCamera(camera, t, state) {
       roll = 0.05 * Math.sin(u * Math.PI);
     } else {
       // Smooth 180-degree orbital sweep centered on airborne triple clash (0, 3.45, 1.6)!
+      // Wide vertical-safe radius keeps all 3 airborne fighters cleanly framed inside 9:16!
       const u = easeInOutCubic(invLerp(SHOTS.S5_ORBIT_START, SHOTS.S6_START, t));
-      const startAng = 0.42; // starts in front-east looking toward sun-west
-      const ang = startAng + u * Math.PI; // full 180-degree sweep around the suspended clash!
-      const rad = lerp(5.15, 4.75, Math.sin(u * Math.PI));
+      const startAng = 0.25;
+      const ang = startAng + u * Math.PI;
+      const rad = lerp(6.6, 6.1, Math.sin(u * Math.PI));
       const cx = 0.0;
-      const cy = 3.42;
+      const cy = 3.55;
       const cz = 1.6;
 
-      _pos.set(cx + Math.sin(ang) * rad, cy - 0.35 + Math.sin(u * Math.PI) * 0.65, cz + Math.cos(ang) * rad);
+      _pos.set(cx + Math.sin(ang) * rad, cy - 0.55 + Math.sin(u * Math.PI) * 0.75, cz + Math.cos(ang) * rad);
       _look.set(cx, cy, cz);
-      fov = lerp(52, 48, Math.sin(u * Math.PI));
-      roll = Math.sin(u * Math.PI) * -0.06;
+      fov = lerp(57, 53, Math.sin(u * Math.PI));
+      roll = Math.sin(u * Math.PI) * -0.055;
     }
   } else if (t < SHOTS.S7_START) {
     // S6: Stark silence one-knee silhouette landing -> tight push-in -> Satu Garis Terakhir vertical split!

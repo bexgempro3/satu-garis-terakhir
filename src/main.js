@@ -70,10 +70,10 @@ Object.values(assetModels).forEach((m) => {
 });
 
 const ASSET_SHOWCASE_POSE = {
-  hero: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.14, spinePitch: 0.1, spineYaw: 0.18, rShX: 0.65, rShZ: -0.45, rElb: -0.48, lShX: 0.32, lShZ: 0.28, lElb: -0.7, rHipX: -0.22, lHipX: 0.24, scarfEnergy: 1.2 },
-  enemy1: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.24, spinePitch: 0.28, rShX: 0.65, rShZ: -0.58, rElb: -0.78, lShX: 0.65, lShZ: 0.58, lElb: -0.78, rHipX: -0.28, lHipX: 0.28 },
-  enemy2: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.14, spinePitch: 0.12, rShX: 0.72, rShZ: -0.26, rElb: -0.72, lShX: 0.92, lShZ: 0.12, lElb: -0.58, rHipX: -0.22, lHipX: 0.22 },
-  enemy3: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.16, spinePitch: 0.14, rShX: 0.45, rShZ: -0.38, rElb: -0.52, lShX: 0.22, lShZ: 0.28, lElb: -0.42, rHipX: -0.2, lHipX: 0.2 },
+  hero: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.14, spinePitch: 0.1, spineYaw: 0.18, rArmPitch: 0.88, rArmOut: 0.34, rElbBend: 0.45, rWrX: -0.25, lArmPitch: 0.48, lArmOut: 0.35, lElbBend: 0.72, rHipPitch: 0.24, lHipPitch: -0.24, scarfEnergy: 1.2 },
+  enemy1: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.24, spinePitch: 0.28, rArmPitch: 0.72, rArmOut: 0.62, rElbBend: 0.82, lArmPitch: 0.72, lArmOut: 0.62, lElbBend: 0.82, rHipPitch: 0.28, lHipPitch: -0.28 },
+  enemy2: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.14, spinePitch: 0.12, rArmPitch: 0.78, rArmOut: 0.28, rElbBend: 0.72, lArmPitch: 0.96, lArmOut: 0.14, lElbBend: 0.58, rHipPitch: 0.22, lHipPitch: -0.22 },
+  enemy3: { x: 0, y: 0, z: 0, yaw: 0, crouch: 0.16, spinePitch: 0.14, rArmPitch: 0.52, rArmOut: 0.38, rElbBend: 0.52, lArmPitch: 0.24, lArmOut: 0.32, lElbBend: 0.42, rHipPitch: 0.2, lHipPitch: -0.2 },
 };
 
 let overlay = null;

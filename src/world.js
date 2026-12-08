@@ -401,38 +401,89 @@ function buildSafetyRailing(steelMat) {
 
 function buildDistantSkyline() {
   const rng = mulberry32(8811);
-  const towerCount = 46;
+  const group = new THREE.Group();
+  const towerCount = 44;
   const geo = new THREE.BoxGeometry(1, 1, 1);
+
+  // Architectural brutalist concrete band texture for distant towers
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#3f383f";
+  ctx.fillRect(0, 0, 128, 256);
+  for (let y = 8; y < 256; y += 16) {
+    ctx.fillStyle = "rgba(22, 18, 24, 0.42)";
+    ctx.fillRect(0, y, 128, 5);
+    ctx.fillStyle = "rgba(110, 96, 102, 0.14)";
+    ctx.fillRect(0, y + 5, 128, 2);
+  }
+  const bTex = new THREE.CanvasTexture(c);
+  bTex.wrapS = THREE.RepeatWrapping;
+  bTex.wrapT = THREE.RepeatWrapping;
+  bTex.repeat.set(1, 3);
+  bTex.colorSpace = THREE.SRGBColorSpace;
+
   const mat = new THREE.MeshStandardMaterial({
-    color: 0x3b353c,
+    map: bTex,
+    color: 0xffffff,
     roughness: 0.94,
-    metalness: 0.05,
+    metalness: 0.04,
   });
+
   const inst = new THREE.InstancedMesh(geo, mat, towerCount);
+  const crownInst = new THREE.InstancedMesh(geo, mat, towerCount);
+  const spireGeo = new THREE.CylinderGeometry(0.08, 0.16, 1, 6);
+  const spireInst = new THREE.InstancedMesh(spireGeo, mat, towerCount);
+
   const dummy = new THREE.Object3D();
   const color = new THREE.Color();
 
   for (let i = 0; i < towerCount; i++) {
-    const angle = (i / towerCount) * Math.PI * 2 + (rng() - 0.5) * 0.12;
-    const dist = 34 + rng() * 68;
-    const w = 6 + rng() * 11;
-    const d = 6 + rng() * 11;
-    const h = 18 + rng() * 44;
+    const angle = (i / towerCount) * Math.PI * 2 + (rng() - 0.5) * 0.11;
+    const dist = 36 + rng() * 68;
+    const w = 6.5 + rng() * 10.5;
+    const d = 6.5 + rng() * 10.5;
+    const h = 19 + rng() * 42;
     const baseBelow = -26;
+    const rotY = (rng() - 0.5) * 0.42;
+    const px = Math.cos(angle) * dist;
+    const pz = Math.sin(angle) * dist;
+    const topY = baseBelow + h;
 
-    dummy.position.set(Math.cos(angle) * dist, baseBelow + h * 0.5, Math.sin(angle) * dist);
+    dummy.position.set(px, baseBelow + h * 0.5, pz);
     dummy.scale.set(w, h, d);
-    dummy.rotation.set(0, (rng() - 0.5) * 0.45, 0);
+    dummy.rotation.set(0, rotY, 0);
     dummy.updateMatrix();
     inst.setMatrixAt(i, dummy.matrix);
 
+    // Stepped brutalist penthouse setback crown
+    const ch = 2.2 + rng() * 5.0;
+    dummy.position.set(px, topY + ch * 0.5, pz);
+    dummy.scale.set(w * 0.62, ch, d * 0.62);
+    dummy.updateMatrix();
+    crownInst.setMatrixAt(i, dummy.matrix);
+
+    // Tall spire / communication mast on alternating towers
+    const hasSpire = rng() > 0.45;
+    const sh = hasSpire ? 5.5 + rng() * 9.0 : 0.01;
+    dummy.position.set(px, topY + ch + sh * 0.5, pz);
+    dummy.scale.set(1, sh, 1);
+    dummy.updateMatrix();
+    spireInst.setMatrixAt(i, dummy.matrix);
+
     const shade = 0.72 + rng() * 0.42;
-    color.setRGB(0.24 * shade, 0.21 * shade, 0.24 * shade);
+    color.setRGB(shade, shade * 0.94, shade * 0.96);
     inst.setColorAt(i, color);
+    crownInst.setColorAt(i, color);
   }
   inst.instanceMatrix.needsUpdate = true;
+  crownInst.instanceMatrix.needsUpdate = true;
+  spireInst.instanceMatrix.needsUpdate = true;
   if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-  return inst;
+  if (crownInst.instanceColor) crownInst.instanceColor.needsUpdate = true;
+  group.add(inst, crownInst, spireInst);
+  return group;
 }
 
 function buildDebrisSystem() {
@@ -515,12 +566,26 @@ function buildDebrisSystem() {
 }
 
 function buildWindDust() {
-  const count = 135;
-  const geo = new THREE.PlaneGeometry(0.065, 0.022);
+  const count = 115;
+  // Soft feathered radial glow mote texture (never hard rectangular bars!)
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+  g.addColorStop(0, "rgba(255, 228, 190, 0.95)");
+  g.addColorStop(0.35, "rgba(255, 200, 148, 0.45)");
+  g.addColorStop(1, "rgba(255, 190, 140, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  const geo = new THREE.PlaneGeometry(0.055, 0.055);
   const mat = new THREE.MeshBasicMaterial({
-    color: 0xffd7ab,
+    map: tex,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.62,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
@@ -530,14 +595,15 @@ function buildWindDust() {
   const rng = mulberry32(9102);
   const motes = Array.from({ length: count }, () => ({
     x0: (rng() - 0.5) * 18,
-    y0: 0.3 + rng() * 5.8,
+    y0: 0.35 + rng() * 5.6,
     z0: (rng() - 0.5) * 24,
-    spd: 1.4 + rng() * 2.4,
+    spd: 1.3 + rng() * 2.2,
     phase: rng() * Math.PI * 2,
-    sc: 0.6 + rng() * 1.4,
+    sc: 0.45 + rng() * 0.95,
   }));
 
   const dummy = new THREE.Object3D();
+  const _p = new THREE.Vector3();
   function update(windTime, camera) {
     for (let i = 0; i < count; i++) {
       const m = motes[i];
@@ -545,9 +611,14 @@ function buildWindDust() {
       const x = wrap(m.x0 + windTime * m.spd * 0.95, 18);
       const z = wrap(m.z0 + windTime * m.spd * 0.45, 24);
       const y = m.y0 + Math.sin(windTime * 1.4 + m.phase) * 0.24;
-      dummy.position.set(x, y, z);
+      _p.set(x, y, z);
+      // Fade/shrink dust motes that drift too close to the lens
+      const camDist = _p.distanceTo(camera.position);
+      const nearAtten = clamp((camDist - 2.2) / 2.0, 0, 1);
+      dummy.position.copy(_p);
       dummy.quaternion.copy(camera.quaternion);
-      dummy.scale.set(m.sc * 1.4, m.sc, 1);
+      const s = m.sc * nearAtten;
+      dummy.scale.set(s * 1.35, s * 0.72, 1);
       dummy.updateMatrix();
       inst.setMatrixAt(i, dummy.matrix);
     }
